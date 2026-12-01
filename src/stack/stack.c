@@ -7,7 +7,7 @@ Stack *newStack(int capacity, int growthStep)
 {
     if (capacity <= 0 || growthStep <= 0)
     {
-        perror("stack -> all arguments should be higher than zero");
+        printf("stack -> all arguments should be higher than zero\n");
         return NULL;
     }
 
