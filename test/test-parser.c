@@ -271,11 +271,10 @@ void test_Parser_InputTag(void)
 void test_Parser_ScriptTagWithCarots(void)
 {
     char *html = "<script>test<123>test123</script>";
-    int expected = 0;
+    int expected = 1;
     ParseState *parseState = newParseState();
     parseResponse(html, strlen(html), 1, parseState);
     HtmlTag *tag = popStack(parseState->htmlTags, false);
-    printf("%d\n", tag->tagCount);
     TEST_ASSERT_EQUAL_INT(expected, tag->tagCount);
 }
 

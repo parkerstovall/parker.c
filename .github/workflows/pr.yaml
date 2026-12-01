@@ -18,4 +18,5 @@ jobs:
       - name: Run Tests
         run: | 
           make test
+          ./build/test | grep -qF "0 Failures"
           
