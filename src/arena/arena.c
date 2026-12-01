@@ -7,7 +7,7 @@ Arena *newArena(int capacity)
 {
     if (capacity <= 0)
     {
-        perror("newArena -> all arguments should be higher than zero");
+        printf("newArena -> all arguments should be higher than zero\n");
         return NULL;
     }
 
