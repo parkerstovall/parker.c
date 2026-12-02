@@ -288,8 +288,8 @@ void test_Parser_TextThenTagThenTextAgain(void)
     HtmlTag *htmlTag = rootTag->children[0];
     TEST_ASSERT_EQUAL_INT(3, htmlTag->tagCount);
     TEST_ASSERT_EQUAL_CHAR_ARRAY("ONE", htmlTag->children[0]->attributes[0]->attributeValue, strlen("ONE"));
-    TEST_ASSERT_EQUAL_CHAR_ARRAY("P", htmlTag->children[1]->tagName, strlen("P"));
-    TEST_ASSERT_EQUAL_CHAR_ARRAY("TWO", htmlTag->children[1]->tagName, strlen("P"));
+    TEST_ASSERT_EQUAL_CHAR_ARRAY("p", htmlTag->children[1]->tagName, strlen("p"));
+    TEST_ASSERT_EQUAL_CHAR_ARRAY("TWO", htmlTag->children[1]->attributes[0]->attributeValue, strlen("TWO"));
     TEST_ASSERT_EQUAL_CHAR_ARRAY("THREE", htmlTag->children[2]->attributes[0]->attributeValue, strlen("THREE"));
 }
 
@@ -318,4 +318,5 @@ void run_parser_tests()
     RUN_TEST(test_Parser_ScriptAndStyleTagsIgnored);
     RUN_TEST(test_Parser_InputTag);
     RUN_TEST(test_Parser_ScriptTagWithCarots);
+    RUN_TEST(test_Parser_TextThenTagThenTextAgain);
 }
