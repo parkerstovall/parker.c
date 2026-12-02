@@ -285,6 +285,7 @@ int parseNextChar(ParseState *parseState, char c)
 
 size_t parseResponse(char *contents, size_t size, size_t nmemb, void *userp)
 {
+    printf("parsing: %s\n", contents);
     ParseState *parseState = (ParseState *)userp;
 
     size_t realsize = size * nmemb;
@@ -336,21 +337,13 @@ ParseState *newParseState()
     return parseState;
 }
 
-HtmlDoc *parseHtml(char *url)
+ParseState *parseHtml(char *url)
 {
     CURL *curl;
 
     ParseState *parseState = newParseState();
     if (parseState == NULL)
     {
-        exit(EXIT_FAILURE);
-    }
-
-    if (!parseState->currentItem)
-    {
-        printf("Error Code: %d\n", errno);
-        perror("current_item");
-        freeParseState(parseState, true);
         exit(EXIT_FAILURE);
     }
 
@@ -391,11 +384,5 @@ HtmlDoc *parseHtml(char *url)
         exit(EXIT_FAILURE);
     }
 
-    HtmlTag *htmlTag = popStack(parseState->htmlTags, false);
-    freeParseState(parseState, false);
-
-    HtmlDoc *doc = getPointer(parseState, sizeof(HtmlDoc));
-    doc->arena = parseState->arena;
-    doc->rootTag = htmlTag;
-    return doc;
+    return parseState;
 }

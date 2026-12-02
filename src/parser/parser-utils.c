@@ -25,6 +25,7 @@ void *getPointer(ParseState *parseState, size_t size)
 {
     ArenaAllocateResp resp = arenaAllocate(parseState->arena, size);
     parseState->arena = resp.arena;
+
     return resp.ptr;
 }
 
@@ -32,6 +33,7 @@ void *getPointerRealloc(ParseState *parseState, void *oldPtr, size_t oldSize, si
 {
     ArenaAllocateResp resp = areanReallocate(parseState->arena, oldPtr, oldSize, newSize);
     parseState->arena = resp.arena;
+
     return resp.ptr;
 }
 

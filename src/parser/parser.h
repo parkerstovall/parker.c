@@ -13,6 +13,6 @@ ParseState *newParseState();
 
 size_t parseResponse(char *contents, size_t size, size_t nmemb, void *userp);
 
-HtmlDoc *parseHtml(char *url);
+ParseState *parseHtml(char *url);
 
 #endif // PARSER_C_

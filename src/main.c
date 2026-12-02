@@ -45,11 +45,11 @@ int main(int argc, char *argv[])
         return -1;
     }
 
-    HtmlDoc *doc = parseHtml("https://www.example.com");
+    ParseState *parseState = parseHtml("https://parkerstovall.com");
 
-    printTags(doc->rootTag, 0);
-    freeArena(doc->arena);
-    doc = NULL;
+    HtmlTag *tag = popStack(parseState->htmlTags, false);
+    printTags(tag, 0);
+    freeParseState(parseState, true);
 
     /* we are done with libcurl, so clean it up */
     curl_global_cleanup();
