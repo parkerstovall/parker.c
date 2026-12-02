@@ -15,9 +15,9 @@
             ]
         },
         {
-            "label": "make test-norun",
+            "label": "make test",
             "type": "shell",
-            "command": "make clean && make test-norun",
+            "command": "make clean && make test",
             "args": [],
             "group": {
                 "kind": "build",

@@ -279,6 +279,20 @@ void test_Parser_ScriptTagWithCarots(void)
     TEST_ASSERT_EQUAL_INT(expected, tag->tagCount);
 }
 
+void test_Parser_TextThenTagThenTextAgain(void)
+{
+    char *html = "<html>ONE<p>TWO</p>THREE</html>";
+    ParseState *parseState = newParseState();
+    parseResponse(html, strlen(html), 1, parseState);
+    HtmlTag *rootTag = popStack(parseState->htmlTags, false);
+    HtmlTag *htmlTag = rootTag->children[0];
+    TEST_ASSERT_EQUAL_INT(3, htmlTag->tagCount);
+    TEST_ASSERT_EQUAL_CHAR_ARRAY("ONE", htmlTag->children[0]->attributes[0]->attributeValue, strlen("ONE"));
+    TEST_ASSERT_EQUAL_CHAR_ARRAY("P", htmlTag->children[1]->tagName, strlen("P"));
+    TEST_ASSERT_EQUAL_CHAR_ARRAY("TWO", htmlTag->children[1]->tagName, strlen("P"));
+    TEST_ASSERT_EQUAL_CHAR_ARRAY("THREE", htmlTag->children[2]->attributes[0]->attributeValue, strlen("THREE"));
+}
+
 void run_parser_tests()
 {
     RUN_TEST(test_Parser_OneTagExpected);
