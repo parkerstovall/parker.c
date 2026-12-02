@@ -19,7 +19,3 @@ jobs:
         run: | 
           make test
           ./build/test
-#          output="$(./build/test)"
-#          echo "${output}"
-# echo "${output}" | grep "0 Failures"
-          

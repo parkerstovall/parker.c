@@ -1,3 +1,11 @@
+UNAME := $(shell uname)
+
+ifeq ($(UNAME), Darwin)
+MKDIR 			= mkdir
+else
+MKDIR 			= mkdir -p
+endif
+
 PATHU			= libs/unity/
 PATHO_RELEASE 	= build/objs/release/
 PATHO_DEBUG 	= build/objs/debug/
@@ -42,22 +50,22 @@ build/test: $(OBJ_TEST) $(TEST_OBJ) $(PATHO_TEST)unity.o
 	$(LINK) $(subst $(PATHO_TEST)main.o,,$^) -lcurl -o build/test
 
 $(OBJ_RELEASE): $(SRC)
-	mkdir $(dir $@) -p
+	$(MKDIR) $(dir $@)
 	$(eval SRC_FILE := $(subst .o,.c,$(subst $(PATHO_RELEASE),$(PATHS),$@)))
 	$(COMPILE) $(RELEASE_FLAGS) $(SRC_FILE) -o $@
 
 $(OBJ_DEBUG): $(SRC)
-	mkdir $(dir $@) -p
+	$(MKDIR) $(dir $@)
 	$(eval SRC_FILE := $(subst .o,.c,$(subst $(PATHO_DEBUG),$(PATHS),$@)))
 	$(COMPILE) $(DEBUG_FLAGS) $(SRC_FILE) -o $@
 
 $(OBJ_TEST): $(SRC)
-	mkdir $(dir $@) -p
+	$(MKDIR) $(dir $@)
 	$(eval SRC_FILE := $(subst .o,.c,$(subst $(PATHO_TEST),$(PATHS),$@)))
 	$(COMPILE) $(TEST_FLAGS) $(SRC_FILE) -o $@
 
 $(TEST_OBJ): $(SRCT)
-	mkdir $(dir $@) -p
+	$(MKDIR) $(dir $@)
 	$(eval SRC_FILE := $(subst .o,.c,$(subst $(PATHO_TEST),$(PATHT),$@)))
 	$(COMPILE) $(TEST_FLAGS) $(SRC_FILE) -o $@
 
