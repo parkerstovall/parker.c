@@ -58,7 +58,7 @@ void test_Parser_OneTagExpected(void)
     ParseState *parseState = newParseState();
     parseResponse(ultra_basic_html, strlen(ultra_basic_html), 1, parseState);
     HtmlTag *tag = popStack(parseState->htmlTags, false);
-
+    printf("html: %s\n", ultra_basic_html);
     printTags(tag, 0);
     TEST_ASSERT_EQUAL_CHAR_ARRAY_MESSAGE("ROOT", tag->tagName, strlen("ROOT"), "base tag name should always be 'root'");
     TEST_ASSERT_EQUAL_INT_MESSAGE(1, tag->tagCount, "ROOT tag should have one child");

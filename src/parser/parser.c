@@ -289,9 +289,11 @@ size_t parseResponse(char *contents, size_t size, size_t nmemb, void *userp)
 
     size_t realsize = size * nmemb;
 
+    printf("\nstart\n");
     for (size_t i = 0; i < realsize; i++)
     {
         char c = contents[i];
+        printf("%c", c);
         int ret = parseNextChar(parseState, c);
         if (ret > 0)
         {
@@ -300,6 +302,8 @@ size_t parseResponse(char *contents, size_t size, size_t nmemb, void *userp)
 
         parseState->lastChar = c;
     }
+
+    printf("\nend\n");
 
     return realsize;
 }
