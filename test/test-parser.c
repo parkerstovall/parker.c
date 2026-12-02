@@ -289,7 +289,7 @@ void test_Parser_TextThenTagThenTextAgain(void)
     TEST_ASSERT_EQUAL_INT(3, htmlTag->tagCount);
     TEST_ASSERT_EQUAL_CHAR_ARRAY("ONE", htmlTag->children[0]->attributes[0]->attributeValue, strlen("ONE"));
     TEST_ASSERT_EQUAL_CHAR_ARRAY("p", htmlTag->children[1]->tagName, strlen("p"));
-    TEST_ASSERT_EQUAL_CHAR_ARRAY("TWO", htmlTag->children[1]->attributes[0]->attributeValue, strlen("TWO"));
+    TEST_ASSERT_EQUAL_CHAR_ARRAY("TWO", htmlTag->children[1]->children[0]->attributes[0]->attributeValue, strlen("TWO"));
     TEST_ASSERT_EQUAL_CHAR_ARRAY("THREE", htmlTag->children[2]->attributes[0]->attributeValue, strlen("THREE"));
 }
 
