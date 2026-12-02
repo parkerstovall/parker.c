@@ -1,10 +1,4 @@
-UNAME := $(shell uname)
-
-ifeq ($(UNAME), Darwin)
-MKDIR 			= mkdir
-else
 MKDIR 			= mkdir -p
-endif
 
 PATHU			= libs/unity/
 PATHO_RELEASE 	= build/objs/release/
