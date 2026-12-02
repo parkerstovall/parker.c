@@ -30,7 +30,7 @@ void test_Arena_AllocingWillUpdateCapacityIfNeeded(void)
     ArenaAllocateResp resp = arenaAllocate(arena, 100);
     Arena *newArena = resp.arena;
     TEST_ASSERT_NOT_NULL(resp.ptr);
-    TEST_ASSERT_EQUAL_size_t(0, newArena->size);
+    TEST_ASSERT_EQUAL_size_t(100, newArena->size);
     TEST_ASSERT_EQUAL_size_t(150, newArena->capacity);
 }
 
@@ -40,7 +40,7 @@ void test_Arena_AllocingWillUpdateCapacityIfNeededMultipleTimes(void)
     ArenaAllocateResp resp = arenaAllocate(arena, 101);
     Arena *newArena = resp.arena;
     TEST_ASSERT_NOT_NULL(resp.ptr);
-    TEST_ASSERT_EQUAL_size_t(0, newArena->size);
+    TEST_ASSERT_EQUAL_size_t(101, newArena->size);
     TEST_ASSERT_EQUAL_size_t(200, newArena->capacity);
 }
 
