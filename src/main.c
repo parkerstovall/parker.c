@@ -2,7 +2,7 @@
 #include "parser/parser-utils.h"
 #include "parser/parser-structs.h"
 #include "arena/arena.h"
-#include <time.h>
+#include <stdio.h>
 
 static void printTags(HtmlTag *tag, int depth)
 {
@@ -37,31 +37,28 @@ static void printTags(HtmlTag *tag, int depth)
     printf("</%s>\n", tag->tagName);
 }
 
-static char *html = "<!doctype html><html lang=\"en\"><head><title>Example Domain</title><link rel=\"icon\" href=\"data:,\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>CSS</style></head><body><div><h1>Example Domain</h1><p>This domain is for use in documentation examples without needing permission. Avoid use in operations.</p><p><a href=\"https://iana.org/domains/example\">Learn more</a></p></div></body></html>";
-
+// Example Call
 int main(int argc, char *argv[])
 {
-    ParseState *parseState = newParseState();
-    parseResponse(html, strlen(html), 1, parseState);
-    HtmlTag *htmlTag = popStack(parseState->htmlTags, false);
-    printTags(htmlTag, 0);
-    //  CURLcode result = curl_global_init(CURL_GLOBAL_ALL);
-    //  if (result != CURLE_OK)
-    //  {
-    //      return -1;
-    //  }
+    // Setup CURL (We dont do the global CURL stuff inside the parse method in case we want to parse multuple pages)
+    CURLcode result = curl_global_init(CURL_GLOBAL_ALL);
+    if (result != CURLE_OK)
+    {
+        return -1;
+    }
 
-    // HtmlTag *htmlTag = parseHtml("https://www.example.com");
-    // if (htmlTag == NULL)
-    // {
-    //     printf("Error during html parse\n");
-    //     return 1;
-    // }
+    // This returns a parse state only for the purpose of freeing it after you're done with it
+    ParseState *parseState = parseHtml("https://parkerstovall.com");
 
-    // printTags(htmlTag, 0);
+    // Grab the first tag (Its a ROOT tag that hold all the HTML)
+    HtmlTag *tag = popStack(parseState->htmlTags, false);
 
-    // freeHtmlTag(htmlTag);
+    // Print them with above helper method
+    printTags(tag, 0);
 
-    // /* we are done with libcurl, so clean it up */
-    // curl_global_cleanup();
+    // Exposed helper to free the parse state after you're done with ut
+    freeParseState(parseState, true);
+
+    // Need to call this after everything
+    curl_global_cleanup();
 }
