@@ -60,6 +60,8 @@ int handleTextNode(ParseState *parseState)
     }
 
     textAttr->attributeValue[parseState->currentIndex] = '\0';
+    parseState->currentIndex = 0;
+    parseState->currentItem[0] = '\0';
 
     HtmlTag *tag = getPointer(parseState, sizeof(HtmlTag));
     if (tag == NULL)
@@ -71,12 +73,14 @@ int handleTextNode(ParseState *parseState)
 
     tag->children = NULL;
     tag->tagCount = 0;
+    tag->maxSize = 0;
     tag->tagName = "TEXT";
 
     HtmlTag *currentTag = peekStack(parseState->htmlTags);
     if (currentTag->tagCount == 0)
     {
         currentTag->children = getPointer(parseState, sizeof(HtmlTag *));
+        currentTag->maxSize = sizeof(HtmlTag *);
         if (!currentTag->children)
         {
             printf("Error Code: %d\n", errno);

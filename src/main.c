@@ -38,11 +38,9 @@ static void printTags(HtmlTag *tag, int depth)
     printf("</%s>\n", tag->tagName);
 }
 
-static char *html = "<html></html>";
-
 int main(int argc, char *argv[])
 {
-    char *file_name = "/home/parker/repos/parker.c/src/file.html";
+    char *file_name = "/home/parker/repos/parker.c/src/file.html.bak";
     FILE *fptr = fopen(file_name, "r");
     if (fptr == NULL)
     {

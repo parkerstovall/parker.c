@@ -55,9 +55,11 @@ ArenaAllocateResp arenaAllocate(Arena *arena, size_t requested)
     }
 
     Arena *largerArena = newArena(newSize);
-    largerArena->parent = arena;
 
-    void *returnPtr = largerArena->content + largerArena->size;
+    largerArena->parent = arena;
+    largerArena->size = requested;
+
+    void *returnPtr = largerArena->content;
     resp.arena = largerArena;
     resp.ptr = returnPtr;
     return resp;
@@ -74,6 +76,7 @@ ArenaAllocateResp areanReallocate(Arena *arena, void *oldPtr, size_t oldSize, si
     }
 
     memcpy(resp.ptr, oldPtr, oldSize);
+
     return resp;
 }
 
