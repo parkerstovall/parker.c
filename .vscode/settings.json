@@ -5,6 +5,7 @@
     "unityExplorer.testSourceFileRegex": "test-\\w+\\.c",
     "unityExplorer.testBuildTargetRegex": "test",
     "unityExplorer.testCaseRegex": "test_(\\w+)",
-    "unityExplorer.testExecutableRegex": "./build/test.out",
+    "unityExplorer.testExecutableRegex": "./build/test",
     "unityExplorer.testSourceFolder": "",
+    "unityExplorer.debugConfiguration": "./build/test"
 }

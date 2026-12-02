@@ -8,7 +8,6 @@ PATHO_TEST		= build/objs/test/
 # Declare my gcc commands
 LINK			= gcc
 COMPILE			= gcc -Wall -I. -Isrc/ -I$(PATHU) -c
-DEPEND			= gcc -MM -MG -MT
 
 RELEASE_FLAGS 	= -O2 -DNDEBUG
 TEST_FLAGS 		= -g -O0 -DDEBUG -DTEST 

@@ -35,6 +35,32 @@ void *getPointerRealloc(ParseState *parseState, void *oldPtr, size_t oldSize, si
     return resp.ptr;
 }
 
+void copyCurrentItem(ParseState *parseState, char *ptr)
+{
+    int start = -1;
+    int end = parseState->currentIndex;
+
+    for (int j = 0; j < parseState->currentIndex; j++)
+    {
+        char c = parseState->currentItem[j];
+        if (c != ' ' && c != '\n' && c != '\t' && c != '\r')
+        {
+            if (start == -1)
+            {
+                start = j;
+            }
+
+            end = j + 1;
+        }
+    }
+
+    int index = 0;
+    for (int j = start; j < end; j++)
+    {
+        ptr[index++] = parseState->currentItem[j];
+    }
+}
+
 int handleTextNode(ParseState *parseState)
 {
     // Dont want to add whitespace as text content
@@ -54,10 +80,12 @@ int handleTextNode(ParseState *parseState)
         exit(EXIT_FAILURE);
     }
 
-    for (int j = 0; j < parseState->currentIndex; j++)
-    {
-        textAttr->attributeValue[j] = parseState->currentItem[j];
-    }
+    // for (int j = 0; j < parseState->currentIndex; j++)
+    // {
+    //     textAttr->attributeValue[j] = parseState->currentItem[j];
+    // }
+
+    copyCurrentItem(parseState, textAttr->attributeValue);
 
     textAttr->attributeValue[parseState->currentIndex] = '\0';
     parseState->currentIndex = 0;
@@ -137,10 +165,11 @@ int handleAttributeValue(ParseState *parseState)
         exit(EXIT_FAILURE);
     }
 
-    for (int j = 0; j < parseState->currentIndex; j++)
-    {
-        attr->attributeValue[j] = parseState->currentItem[j];
-    }
+    // for (int j = 0; j < parseState->currentIndex; j++)
+    // {
+    //     attr->attributeValue[j] = parseState->currentItem[j];
+    // }
+    copyCurrentItem(parseState, attr->attributeValue);
 
     attr->attributeValue[parseState->currentIndex] = '\0';
     parseState->currentIndex = 0;
@@ -197,10 +226,11 @@ int handleNewAttribute(ParseState *parseState)
         exit(EXIT_FAILURE);
     }
 
-    for (int j = 0; j < parseState->currentIndex; j++)
-    {
-        attr->attributeName[j] = parseState->currentItem[j];
-    }
+    // for (int j = 0; j < parseState->currentIndex; j++)
+    // {
+    //     attr->attributeName[j] = parseState->currentItem[j];
+    // }
+    copyCurrentItem(parseState, attr->attributeName);
 
     attr->attributeName[parseState->currentIndex] = '\0';
     attr->attributeValue = NULL;
@@ -271,15 +301,17 @@ int handleNewTag(ParseState *parseState)
         exit(EXIT_FAILURE);
     }
 
-    for (int j = 0; j < parseState->currentIndex; j++)
-    {
-        if (parseState->currentItem[j] == '\n' || parseState->currentItem[j] == ' ')
-        {
-            break;
-        }
+    // for (int j = 0; j < parseState->currentIndex; j++)
+    // {
+    //     if (parseState->currentItem[j] == '\n' || parseState->currentItem[j] == ' ')
+    //     {
+    //         break;
+    //     }
 
-        tag->tagName[j] = parseState->currentItem[j];
-    }
+    //     tag->tagName[j] = parseState->currentItem[j];
+    // }
+
+    copyCurrentItem(parseState, tag->tagName);
 
     tag->tagName[parseState->currentIndex] = '\0';
     parseState->currentIndex = 0;
