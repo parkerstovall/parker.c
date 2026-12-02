@@ -20,12 +20,46 @@ static int getTotalTags(HtmlTag *tag)
     return totalTags;
 }
 
+static void printTags(HtmlTag *tag, int depth)
+{
+    for (int i = 0; i < depth; i++)
+    {
+        printf(" ");
+    }
+
+    printf("<%s", tag->tagName);
+    for (int i = 0; i < tag->attributeCount; i++)
+    {
+        printf(" %s", tag->attributes[i]->attributeName);
+
+        if (tag->attributes[i]->attributeValue)
+        {
+            printf("=\"%s\"", tag->attributes[i]->attributeValue);
+        }
+    }
+
+    printf(">\n");
+
+    for (int i = 0; i < tag->tagCount; i++)
+    {
+        printTags(tag->children[i], depth + 1);
+    }
+
+    for (int i = 0; i < depth; i++)
+    {
+        printf(" ");
+    }
+
+    printf("</%s>\n", tag->tagName);
+}
+
 void test_Parser_OneTagExpected(void)
 {
     ParseState *parseState = newParseState();
     parseResponse(ultra_basic_html, strlen(ultra_basic_html), 1, parseState);
     HtmlTag *tag = popStack(parseState->htmlTags, false);
 
+    printTags(tag, 0);
     TEST_ASSERT_EQUAL_CHAR_ARRAY_MESSAGE("ROOT", tag->tagName, strlen("ROOT"), "base tag name should always be 'root'");
     TEST_ASSERT_EQUAL_INT_MESSAGE(1, tag->tagCount, "ROOT tag should have one child");
     TEST_ASSERT_EQUAL_CHAR_ARRAY_MESSAGE("html", tag->children[0]->tagName, strlen("html"), "child tag name should be 'html'");
@@ -280,7 +314,7 @@ void test_Parser_ScriptTagWithCarots(void)
 
 void run_parser_tests()
 {
-    // RUN_TEST(test_Parser_OneTagExpected);
+    RUN_TEST(test_Parser_OneTagExpected);
     RUN_TEST(test_Parser_OneHtmlTagExpected);
     RUN_TEST(test_Parser_ThreeTagsExpected);
     RUN_TEST(test_Parser_ThreeTagsButLastIsITagExpected);
