@@ -17,6 +17,7 @@ void freeParseState(ParseState *parseState, bool freeTags)
         freeStack(parseState->htmlTags, NULL);
     }
 
+    freeArena(parseState->arena);
     free(parseState);
 }
 

@@ -289,11 +289,9 @@ size_t parseResponse(char *contents, size_t size, size_t nmemb, void *userp)
 
     size_t realsize = size * nmemb;
 
-    printf("\nstart\n");
     for (size_t i = 0; i < realsize; i++)
     {
         char c = contents[i];
-        printf("%c", c);
         int ret = parseNextChar(parseState, c);
         if (ret > 0)
         {
@@ -302,8 +300,6 @@ size_t parseResponse(char *contents, size_t size, size_t nmemb, void *userp)
 
         parseState->lastChar = c;
     }
-
-    printf("\nend\n");
 
     return realsize;
 }
@@ -327,11 +323,14 @@ ParseState *newParseState()
     parseState->htmlTags = newStack(10, 10);
     pushStack(parseState->htmlTags, rootTag);
 
-    parseState->currentIndex = 0;
     parseState->inTag = false;
     parseState->tagAdded = false;
-    parseState->lastChar = '\0';
+    parseState->attributeNameAdded = false;
+    parseState->nonWhiteSpaceInTextContent = false;
+    parseState->inIgnoredTag = false;
     parseState->maxSize = 100 * sizeof(parseState->currentItem);
+    parseState->currentIndex = 0;
+    parseState->lastChar = '\0';
     parseState->attributeValueMark = '\0';
     parseState->currentItem = getPointer(parseState, parseState->maxSize);
     return parseState;

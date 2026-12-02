@@ -8,7 +8,7 @@
             "name": "(gdb) Launch",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/main-debug.out",
+            "program": "${workspaceFolder}/build/debug",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
@@ -21,14 +21,14 @@
             "name": "(gdb) Debug Tests",
             "type": "cppdbg",
             "request": "launch",
-            "program": "${workspaceFolder}/build/test.out",
+            "program": "${workspaceFolder}/build/test",
             "args": [],
             "stopAtEntry": false,
             "cwd": "${fileDirname}",
             "environment": [],
             "externalConsole": false,
             "MIMode": "gdb",
-            "preLaunchTask": "make test-norun"
+            "preLaunchTask": "make test"
         }
     ]
 }
